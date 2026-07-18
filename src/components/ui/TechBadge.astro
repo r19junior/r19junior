@@ -1,0 +1,20 @@
+---
+interface Props {
+  text: string;
+  variant?: "default" | "featured" | "status" | "metal" | "gold";
+}
+
+const { text, variant = "default" } = Astro.props;
+
+const variants = {
+  default: "bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] text-[#b7b7b0] hover:border-[rgba(188,43,60,0.42)] hover:text-[#f3f3ef]",
+  featured: "bg-[#32070c]/40 border border-[#bc2b3c]/40 text-[#f3f3ef]",
+  status: "bg-[#111113] border border-[rgba(212,166,58,0.36)] text-[#e3bd5f]",
+  metal: "bg-[#0b0b0c] border border-[rgba(188,43,60,0.42)] text-[#dc4252]",
+  gold: "bg-[#0b0b0c] border border-[rgba(212,166,58,0.36)] text-[#d4a63a]"
+};
+---
+
+<span class={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-code font-medium tracking-wide transition-colors duration-200 ${variants[variant]}`}>
+  {text}
+</span>

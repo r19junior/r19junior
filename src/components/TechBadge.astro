@@ -1,0 +1,12 @@
+---
+import TechBadgeUI from './ui/TechBadge.astro';
+
+interface Props {
+  text: string;
+  variant?: "default" | "featured" | "status" | "metal" | "gold";
+}
+
+const { text, variant = "default" } = Astro.props;
+---
+
+<TechBadgeUI text={text} variant={variant} />

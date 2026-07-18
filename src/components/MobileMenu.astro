@@ -1,0 +1,17 @@
+---
+import MobileNavUI from './layout/MobileNavigation.astro';
+
+interface NavLink {
+  label: string;
+  href: string;
+  isCta?: boolean;
+}
+
+interface Props {
+  links: NavLink[];
+}
+
+const { links } = Astro.props;
+---
+
+<MobileNavUI links={links} />

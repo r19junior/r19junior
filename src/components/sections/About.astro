@@ -1,0 +1,87 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+import { PERSONAL_INFO } from '../../data/portfolio';
+---
+
+<section id="sobre-mi" class="py-24 relative overflow-hidden bg-[#070707] border-t border-[rgba(255,255,255,0.08)]">
+  <div class="site-container">
+    
+    <SectionHeading 
+      eyebrow="01. SOBRE MÍ & ENFOQUE"
+      title="Comprensión integral desde"
+      gradientText="los fundamentos teóricos"
+      description="Estudiante de Ciencia de la Computación enfocado en construir software robusto, investigando cómo funcionan los sistemas en su nivel más esencial."
+    />
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      
+      <!-- Bloque Condensado de Presentación (7 columnas) -->
+      <div class="lg:col-span-7 space-y-6 text-[#b7b7b0] text-sm sm:text-base leading-relaxed font-sans">
+        
+        <div class="p-6 sm:p-8 rounded-3xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] space-y-4 hover:border-[rgba(188,43,60,0.42)] transition-colors">
+          <h3 class="text-xs uppercase font-code tracking-widest text-[#dc4252] font-semibold flex items-center gap-2">
+            <span>// PERFIL PROFESIONAL & ENFOQUE TÉCNICO</span>
+          </h3>
+          <p class="text-base text-[#f8f8f6] font-semibold">
+            Soy <span class="text-[#dc4252]">{PERSONAL_INFO.fullName}</span>, estudiante de Ciencia de la Computación en la <span class="text-[#e3bd5f]">{PERSONAL_INFO.institution}</span> (Arequipa).
+          </p>
+          <p>
+            Construyo software desde los cimientos: <strong class="text-[#f8f8f6]">algoritmos de búsqueda vectorial en C++</strong>, backend concurrente con <strong class="text-[#f8f8f6]">Elixir/OTP</strong>, simulación física con <strong class="text-[#f8f8f6]">Python</strong> y automatización modular en <strong class="text-[#f8f8f6]">VBA</strong>.
+          </p>
+          <p class="text-xs sm:text-sm text-[#94958e] border-t border-[rgba(255,255,255,0.06)] pt-3.5">
+            Participo activamente en la representación y comunidad estudiantil de mi departamento, coordinando equipos e impulsando soluciones tecnológicas reales para la universidad.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Tarjeta de Enfoque y Pilares (5 columnas) -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="rounded-3xl p-7 bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] space-y-6 shadow-xl">
+          <div class="text-sm font-heading font-bold text-[#f8f8f6] uppercase tracking-wider flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#dc4252]"></span>
+            <span>Pilares del Enfoque Técnico</span>
+          </div>
+
+          <ul class="space-y-4 font-code text-xs sm:text-sm text-[#b7b7b0]">
+            <li class="flex items-start gap-3">
+              <Icon name="check" class="w-4 h-4 text-[#dc4252] shrink-0 mt-0.5" />
+              <div>
+                <span class="text-[#f8f8f6] font-semibold block">Profundidad Algorítmica</span>
+                <span class="text-xs text-[#777871]">Estructuras de búsqueda, kd-trees y grafos navegables.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <Icon name="check" class="w-4 h-4 text-[#dc4252] shrink-0 mt-0.5" />
+              <div>
+                <span class="text-[#f8f8f6] font-semibold block">Bajo Nivel y Persistencia</span>
+                <span class="text-xs text-[#777871]">Optimización de memoria e indexación binaria BKD.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <Icon name="check" class="w-4 h-4 text-[#e3bd5f] shrink-0 mt-0.5" />
+              <div>
+                <span class="text-[#f8f8f6] font-semibold block">Sistemas Distribuidos y Concurrencia</span>
+                <span class="text-xs text-[#777871]">Procesos ligeros, tolerancia a fallos y paso de mensajes.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <Icon name="check" class="w-4 h-4 text-[#e3bd5f] shrink-0 mt-0.5" />
+              <div>
+                <span class="text-[#f8f8f6] font-semibold block">Modelado y Simulación Física</span>
+                <span class="text-xs text-[#777871]">Autómatas celulares, tráfico y sistemas dinámicos.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="pt-4 border-t border-[rgba(255,255,255,0.08)] flex items-center justify-between text-xs font-code text-[#777871]">
+            <span>Estado Académico</span>
+            <span class="text-[#e3bd5f] font-semibold">Grado UCSP (Activo)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

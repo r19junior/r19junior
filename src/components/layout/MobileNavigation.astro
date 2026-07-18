@@ -1,0 +1,35 @@
+---
+interface NavLink {
+  label: string;
+  href: string;
+  isCta?: boolean;
+}
+
+interface Props {
+  links: NavLink[];
+}
+
+const { links } = Astro.props;
+---
+
+<div id="mobile-nav-menu" class="hidden md:hidden border-t border-[rgba(255,255,255,0.08)] bg-[#030303]/95 backdrop-blur-2xl px-6 py-6 space-y-3 transition-all" aria-hidden="true">
+  <nav class="flex flex-col space-y-3" aria-label="Navegación móvil">
+    {links.map((link) => (
+      link.isCta ? (
+        <a 
+          href={link.href} 
+          class="mobile-nav-link text-center mt-2 px-5 py-3 rounded-xl metal-red text-[#f8f8f6] font-code font-bold text-sm shadow-lg min-h-[44px] flex items-center justify-center"
+        >
+          {link.label}
+        </a>
+      ) : (
+        <a 
+          href={link.href} 
+          class="mobile-nav-link text-base font-medium text-[#f3f3ef] hover:text-[#dc4252] py-2 px-3 rounded-lg hover:bg-[#0b0b0c] transition-colors min-h-[44px] flex items-center"
+        >
+          {link.label}
+        </a>
+      )
+    ))}
+  </nav>
+</div>

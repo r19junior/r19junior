@@ -1,0 +1,104 @@
+---
+import MobileNavigation from './MobileNavigation.astro';
+import { PERSONAL_INFO } from '../../data/portfolio';
+
+const navLinks = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Especialidad", href: "#especialidad" },
+  { label: "Experiencia", href: "#experiencia" },
+  { label: "Proyectos", href: "#proyectos" },
+  { label: "Habilidades", href: "#habilidades" },
+  { label: "Educación", href: "#educacion" },
+  { label: "Contacto", href: "#contacto", isCta: true }
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#030303]/85 backdrop-blur-xl border-b border-[rgba(255,255,255,0.08)] transition-all duration-300">
+  <div class="site-container h-[var(--header-height)] flex items-center justify-between">
+    
+    <!-- Identidad minimalista tecnológica -->
+    <a href="#inicio" aria-label="Ir al inicio del portafolio de Juan Rodrigo Callo Huayna" class="flex items-center gap-2.5 font-bold text-[#f8f8f6] hover:text-[#dc4252] transition-colors group min-h-[44px]">
+      <span class="w-9 h-9 rounded-xl bg-[#32070c]/70 border border-[#bc2b3c]/60 flex items-center justify-center text-[#dc4252] font-code font-bold text-xs group-hover:scale-105 transition-transform shadow-md">
+        JRC
+      </span>
+      <span class="tracking-tight text-sm sm:text-base font-heading">
+        {PERSONAL_INFO.shortName}
+      </span>
+    </a>
+
+    <!-- Navegación de escritorio limpia y técnica -->
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Navegación principal">
+      {navLinks.map((link) => (
+        link.isCta ? (
+          <a 
+            href={link.href} 
+            class="px-4 py-2 rounded-xl metal-red text-[#f8f8f6] font-code font-bold text-xs shadow-md hover:brightness-110 transition-all min-h-[40px] flex items-center"
+          >
+            {link.label}
+          </a>
+        ) : (
+          <a 
+            href={link.href} 
+            class="text-[#b7b7b0] hover:text-[#f8f8f6] transition-colors text-xs font-sans py-2"
+          >
+            {link.label}
+          </a>
+        )
+      ))}
+    </nav>
+
+    <!-- Botón menú móvil accesible 44px -->
+    <button 
+      id="mobile-nav-btn" 
+      type="button"
+      aria-label="Abrir menú de navegación"
+      aria-expanded="false"
+      aria-controls="mobile-nav-menu"
+      class="md:hidden p-2.5 rounded-xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] text-[#f3f3ef] hover:text-[#dc4252] focus:outline-none focus:ring-2 focus:ring-[#bc2b3c] min-h-[44px] min-w-[44px] flex items-center justify-center"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <MobileNavigation links={navLinks} />
+</header>
+
+<script>
+  function initHeaderMenu() {
+    const btn = document.getElementById('mobile-nav-btn');
+    const menu = document.getElementById('mobile-nav-menu');
+    const links = document.querySelectorAll('.mobile-nav-link');
+
+    if (!btn || !menu) return;
+    if (btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    btn.addEventListener('click', () => {
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        menu.setAttribute('aria-hidden', 'false');
+      } else {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeaderMenu);
+  } else {
+    initHeaderMenu();
+  }
+</script>

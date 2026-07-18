@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/layout/Header.astro';
+import Hero from '../components/hero/Hero.astro';
+import About from '../components/sections/About.astro';
+import Expertise from '../components/sections/Expertise.astro';
+import Experience from '../components/sections/Experience.astro';
+import Projects from '../components/sections/Projects.astro';
+import BackendDemo from '../components/sections/BackendDemo.astro';
+import FutureProjects from '../components/sections/FutureProjects.astro';
+import Skills from '../components/sections/Skills.astro';
+import Education from '../components/sections/Education.astro';
+import Contact from '../components/sections/Contact.astro';
+import Footer from '../components/layout/Footer.astro';
+import { PERSONAL_INFO } from '../data/portfolio';
+---
+
+<Layout 
+  title={`${PERSONAL_INFO.fullName} | ${PERSONAL_INFO.roleTitle}`}
+  description={PERSONAL_INFO.description}
+>
+  <Header />
+  <main class="w-full">
+    <!-- 1. Hero Tecnológico & Observabilidad -->
+    <Hero />
+    
+    <!-- 2. Sobre Mí & Enfoque Algorítmico -->
+    <About />
+    
+    <!-- 3. Áreas de Especialización -->
+    <Expertise />
+    
+    <!-- 4. Experiencia, Liderazgo y Comunidad -->
+    <Experience />
+    
+    <!-- 5. Proyectos Destacados (Bento Grid) -->
+    <Projects />
+    
+    <!-- 6. Demostración interactiva en vivo (ChromaDB HNSW Benchmark API) -->
+    <BackendDemo />
+    
+    <!-- 7. Laboratorio y Próximos Proyectos -->
+    <FutureProjects />
+    
+    <!-- 8. Habilidades & Tech Stack Cuantificado -->
+    <Skills />
+    
+    <!-- 9. Formación Académica (UCSP) -->
+    <Education />
+    
+    <!-- 10. Contacto Directo y Conexión -->
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

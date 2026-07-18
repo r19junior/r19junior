@@ -1,0 +1,13 @@
+---
+import type { Project } from '../data/portfolio';
+import ProjectCardUI from './ui/ProjectCard.astro';
+
+interface Props {
+  project: Project;
+  isBentoSpan?: boolean;
+}
+
+const { project, isBentoSpan = false } = Astro.props;
+---
+
+<ProjectCardUI project={project} isBentoSpan={isBentoSpan} />

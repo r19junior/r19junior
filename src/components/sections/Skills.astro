@@ -1,0 +1,124 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+import { SKILL_GROUPS } from '../../data/portfolio';
+
+const levelBadges: Record<string, { label: string; style: string }> = {
+  utilizado: {
+    label: "Proyectos en producción/código real",
+    style: "bg-[#111113] border-[rgba(188,43,60,0.42)] text-[#dc4252]"
+  },
+  produccion: {
+    label: "Proyectos en producción/código real",
+    style: "bg-[#111113] border-[rgba(188,43,60,0.42)] text-[#dc4252]"
+  },
+  aprendiendo: {
+    label: "En aprendizaje activo",
+    style: "bg-[#111113] border-[rgba(212,166,58,0.36)] text-[#e3bd5f]"
+  },
+  aprendizaje: {
+    label: "En aprendizaje activo",
+    style: "bg-[#111113] border-[rgba(212,166,58,0.36)] text-[#e3bd5f]"
+  },
+  interes: {
+    label: "Interés / Investigación técnica",
+    style: "bg-[#111113] border-[rgba(255,255,255,0.18)] text-[#b7b7b0]"
+  }
+};
+---
+
+<section id="habilidades" class="py-24 relative overflow-hidden bg-[#070707] border-t border-[rgba(255,255,255,0.08)]">
+  <div class="site-container">
+    
+    <SectionHeading 
+      eyebrow="06. HABILIDADES & TECH STACK"
+      title="Herramientas categorizadas por"
+      gradientText="contexto de uso real"
+      description="Dominio técnico organizado por área computacional, distinguiendo con claridad aquellas herramientas implementadas en proyectos reales de las que se encuentran en aprendizaje activo."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      {SKILL_GROUPS.map((cat) => (
+        <div class="rounded-3xl p-7 bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(188,43,60,0.42)] transition-all duration-300 shadow-xl flex flex-col justify-between space-y-6">
+          
+          <div class="space-y-5">
+            <div class="flex items-center gap-3.5 pb-4 border-b border-[rgba(255,255,255,0.08)]">
+              <div class="w-10 h-10 rounded-xl bg-[#111113] border border-[rgba(255,255,255,0.08)] flex items-center justify-center text-[#dc4252]">
+                <Icon name={cat.icon || "code"} class="w-5 h-5" />
+              </div>
+              <div>
+                <h3 class="text-lg font-heading font-bold text-[#f8f8f6] tracking-tight">{cat.title}</h3>
+                {cat.description && (
+                  <p class="text-xs text-[#777871] font-sans mt-0.5">{cat.description}</p>
+                )}
+              </div>
+            </div>
+
+            <ul class="space-y-4">
+              {cat.skills.map((skill) => {
+                const badge = levelBadges[skill.level] || levelBadges["interes"];
+                return (
+                  <li class="space-y-1.5 p-3 rounded-2xl bg-[#030303]/60 border border-[rgba(255,255,255,0.05)] hover:border-[rgba(255,255,255,0.12)] transition-colors">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-code font-bold text-sm text-[#f3f3ef]">{skill.name}</span>
+                      <span class={`px-2 py-0.5 rounded text-[10px] font-code border ${badge.style}`}>
+                        {skill.level === 'utilizado' || skill.level === 'produccion' ? '✔ En uso' : skill.level === 'aprendiendo' || skill.level === 'aprendizaje' ? '🚀 Aprendiendo' : '💡 Interés'}
+                      </span>
+                    </div>
+                    {skill.context && (
+                      <p class="text-xs text-[#b7b7b0] font-sans leading-relaxed pl-1 border-l-2 border-[#bc2b3c]/40">
+                        {skill.context}
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div class="pt-3 border-t border-[rgba(255,255,255,0.08)] text-[11px] font-code text-[#777871] flex justify-between">
+            <span>&gt; Stack Cuantificado</span>
+            <span class="text-[#e3bd5f]">{cat.skills.length} herramientas</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {/* Bloque especial de Crecimiento Continuo (Bloque 5.7 y 7 de la Guía) */}
+    <div class="mt-10 rounded-3xl p-6 sm:p-7 bg-[#0b0b0c] border border-[rgba(212,166,58,0.36)] relative overflow-hidden shadow-2xl">
+      <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-gradient-to-br from-[#e3bd5f]/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+      <div class="space-y-4 relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#e3bd5f] animate-ping"></span>
+            <h3 class="text-lg font-heading font-extrabold text-[#f8f8f6] tracking-tight">
+              Investigación & Aprendizaje Activo
+            </h3>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#111113] border border-[#e3bd5f]/40 text-[11px] font-code text-[#e3bd5f]">
+            En curso
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="p-3.5 rounded-2xl bg-[#030303]/80 border border-[rgba(255,255,255,0.06)] space-y-1">
+            <div class="font-code font-bold text-xs text-[#e3bd5f]">01. Prolog</div>
+            <p class="text-xs text-[#b7b7b0] font-sans leading-snug">Programación lógica e inferencia algorítmica.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#030303]/80 border border-[rgba(255,255,255,0.06)] space-y-1">
+            <div class="font-code font-bold text-xs text-[#e3bd5f]">02. Haskell</div>
+            <p class="text-xs text-[#b7b7b0] font-sans leading-snug">Programación funcional y tipado algebraico.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#030303]/80 border border-[rgba(255,255,255,0.06)] space-y-1">
+            <div class="font-code font-bold text-xs text-[#e3bd5f]">03. Elixir & OTP</div>
+            <p class="text-xs text-[#b7b7b0] font-sans leading-snug">Sistemas concurrentes y WebSockets reales.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#030303]/80 border border-[rgba(255,255,255,0.06)] space-y-1">
+            <div class="font-code font-bold text-xs text-[#e3bd5f]">04. Vector Indexing</div>
+            <p class="text-xs text-[#b7b7b0] font-sans leading-snug">Grafos HNSW, kd-trees y BKD en C++.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

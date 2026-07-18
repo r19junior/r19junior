@@ -1,0 +1,75 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+
+<div class="relative w-full rounded-2xl bg-[#070707]/90 border border-[rgba(188,43,60,0.42)] shadow-[0_0_50px_rgba(104,16,27,0.25)] backdrop-blur-xl overflow-hidden select-none">
+  {/* Cabecera del Panel Diagnóstico */}
+  <div class="px-4 py-3 bg-[#0b0b0c] border-b border-[rgba(255,255,255,0.08)] flex items-center justify-between text-xs font-code">
+    <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded-full bg-[#bc2b3c] flex items-center justify-center">
+          <span class="w-1 h-1 rounded-full bg-white"></span>
+        </span>
+        <span class="w-3 h-3 rounded-full bg-[#d4a63a]"></span>
+        <span class="w-3 h-3 rounded-full bg-[#71747a]"></span>
+      </div>
+      <span class="text-[#b7b7b0] font-medium pl-2 border-l border-[rgba(255,255,255,0.14)]">// vector_engine_trace.log — HNSW + BKD</span>
+    </div>
+    <div class="flex items-center gap-2 text-[11px] text-[#e3bd5f] bg-[#111113] px-2.5 py-0.5 rounded border border-[rgba(212,166,58,0.36)]">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#e3bd5f] animate-pulse"></span>
+      <span>INDEX STATUS: OPTIMIZED</span>
+    </div>
+  </div>
+
+  {/* Cuerpo del Panel */}
+  <div class="p-5 sm:p-6 space-y-5 font-code text-xs sm:text-sm">
+    {/* Resumen Cuantitativo Rápido */}
+    <div class="grid grid-cols-2 gap-3 pb-4 border-b border-[rgba(255,255,255,0.08)]">
+      <div class="p-3 rounded-xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)]">
+        <div class="text-[10px] text-[#777871] uppercase tracking-wider">LATENCIA DE BÚSQUEDA</div>
+        <div class="text-lg sm:text-xl font-bold text-[#dc4252] mt-0.5">0.004622 s</div>
+        <div class="text-[10px] text-[#b7b7b0]">vs 0.000909 s original (con persistencia en disco)</div>
+      </div>
+      <div class="p-3 rounded-xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)]">
+        <div class="text-[10px] text-[#777871] uppercase tracking-wider">PERSISTENCIA BINARIA</div>
+        <div class="text-lg sm:text-xl font-bold text-[#e3bd5f] mt-0.5">132.81 KB</div>
+        <div class="text-[10px] text-[#b7b7b0]">2,000 bloques BKD indexados (Dim: 16)</div>
+      </div>
+    </div>
+
+    {/* Trazas de Observabilidad en Tiempo Real */}
+    <div class="space-y-2.5 text-xs font-code leading-relaxed text-[#b7b7b0]">
+      <div class="flex items-start gap-2">
+        <span class="text-[#dc4252] font-bold select-none">[00.001s]</span>
+        <span class="text-[#f3f3ef]">INIT: Engine HNSW (M=16, ef_construction=200) loaded successfully.</span>
+      </div>
+      <div class="flex items-start gap-2">
+        <span class="text-[#dc4252] font-bold select-none">[00.214s]</span>
+        <span>INDEX: micro kd-tree spatial partitions allocated in memory.</span>
+      </div>
+      <div class="flex items-start gap-2">
+        <span class="text-[#e3bd5f] font-bold select-none">[00.613s]</span>
+        <span class="text-[#e3bd5f]">BUILD: 2,000 vectors inserted in 0.613640 s (binary serialization active).</span>
+      </div>
+      <div class="flex items-start gap-2">
+        <span class="text-[#dc4252] font-bold select-none">[00.618s]</span>
+        <span class="text-[#f3f3ef]">QUERY: 10 nearest neighbors retrieved via Cosine distance in 4.62 ms.</span>
+      </div>
+      <div class="flex items-start gap-2 pt-1 border-t border-[rgba(255,255,255,0.08)]">
+        <span class="text-[#71747a] select-none">[SYSTEM]</span>
+        <span class="text-[#b7b7b0]">Zero memory leaks detected. Disk flushing verified.</span>
+      </div>
+    </div>
+
+    {/* Barra de estado inferior */}
+    <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(255,255,255,0.08)] text-[11px] text-[#777871]">
+      <div class="flex items-center gap-2">
+        <Icon name="cpu" class="w-3.5 h-3.5 text-[#dc4252]" />
+        <span>Arquitectura: C++ Core + ChromaDB 0.6.3 + Python Bindings</span>
+      </div>
+      <div class="text-[#e3bd5f] font-semibold">
+        &gt; READY FOR BENCHMARK
+      </div>
+    </div>
+  </div>
+</div>

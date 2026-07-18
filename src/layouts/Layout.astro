@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import { PERSONAL_INFO, socialLinks, contact } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = `${PERSONAL_INFO.fullName} | ${PERSONAL_INFO.roleTitle}`, 
+  description = PERSONAL_INFO.description 
+} = Astro.props;
+
+// Construir array sameAs desde los enlaces reales centralizados en socialLinks
+const sameAsLinks = socialLinks.map(link => link.url);
+
+// JSON-LD Person Schema estricto según la especificación sin dominio inventado ni email falso
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": PERSONAL_INFO.fullName,
+  "email": `mailto:${contact.email}`,
+  "jobTitle": PERSONAL_INFO.roleTitle,
+  "worksFor": {
+    "@type": "EducationalOrganization",
+    "name": PERSONAL_INFO.institution
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Arequipa",
+    "addressCountry": "PE"
+  },
+  "sameAs": sameAsLinks
+};
+---
+
+<!doctype html>
+<html lang="es" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Preconexión para fuentes Google para máximo rendimiento de renderizado -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- SEO & OpenGraph Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PERSONAL_INFO.fullName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#030303" />
+
+    <!-- JSON-LD Person Schema -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body class="min-h-screen bg-[#030303] text-[#f3f3ef] antialiased selection:bg-[#bc2b3c]/40 selection:text-white relative overflow-x-hidden font-sans">
+    <!-- Brillos y gradientes ambientales profundos (Temática metálica y observabilidad) -->
+    <div class="fixed top-[-15%] left-[-10%] w-[600px] h-[600px] rounded-full bg-[#68101b]/15 blur-[160px] pointer-events-none -z-10 animate-pulse-glow" aria-hidden="true"></div>
+    <div class="fixed bottom-[-15%] right-[-10%] w-[650px] h-[650px] rounded-full bg-[#4b0b13]/12 blur-[170px] pointer-events-none -z-10 animate-pulse-glow" style="animation-delay: 3s;" aria-hidden="true"></div>
+    <div class="fixed top-[40%] right-[10%] w-[450px] h-[450px] rounded-full bg-[#d4a63a]/5 blur-[150px] pointer-events-none -z-10" aria-hidden="true"></div>
+    
+    <slot />
+  </body>
+</html>

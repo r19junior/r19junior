@@ -1,0 +1,21 @@
+---
+import type { MetricItem } from '../data/portfolio';
+import MetricCardUI from './ui/MetricCard.astro';
+
+interface Props {
+  metrics: MetricItem[];
+}
+
+const { metrics } = Astro.props;
+---
+
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 pb-3">
+  {metrics.map((metric, idx) => (
+    <MetricCardUI 
+      label={metric.label} 
+      value={metric.value} 
+      detail={metric.detail}
+      variant={idx === 1 || idx === 2 ? "red" : idx === 3 ? "gold" : "default"} 
+    />
+  ))}
+</div>

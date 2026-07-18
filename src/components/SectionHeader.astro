@@ -1,0 +1,22 @@
+---
+import SectionHeading from './ui/SectionHeading.astro';
+
+interface Props {
+  tagline?: string;
+  eyebrow?: string;
+  title: string;
+  gradientText?: string;
+  description?: string;
+  align?: "left" | "center";
+}
+
+const { tagline, eyebrow, title, gradientText, description, align = "left" } = Astro.props;
+---
+
+<SectionHeading 
+  eyebrow={eyebrow || tagline} 
+  title={title} 
+  gradientText={gradientText} 
+  description={description} 
+  align={align} 
+/>

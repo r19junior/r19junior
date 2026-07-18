@@ -1,0 +1,29 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  gradientText?: string;
+  description?: string;
+  align?: "left" | "center";
+}
+
+const { eyebrow, title, gradientText, description, align = "left" } = Astro.props;
+---
+
+<div class:list={["space-y-3 mb-10 md:mb-14", align === "center" ? "text-center mx-auto max-w-2xl" : "max-w-3xl"]}>
+  {eyebrow && (
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-800/80 text-xs font-code font-semibold uppercase tracking-widest text-red-400">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+      <span>{eyebrow}</span>
+    </div>
+  )}
+  <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight text-white leading-tight">
+    {title}
+    {gradientText && <span class="text-metal-red block sm:inline"> {gradientText}</span>}
+  </h2>
+  {description && (
+    <p class="text-sm sm:text-base md:text-lg text-slate-400 font-sans leading-relaxed">
+      {description}
+    </p>
+  )}
+</div>

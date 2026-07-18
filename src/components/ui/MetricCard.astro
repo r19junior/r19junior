@@ -1,0 +1,36 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  detail?: string;
+  variant?: "red" | "gold" | "default";
+}
+
+const { label, value, detail, variant = "default" } = Astro.props;
+
+const variants = {
+  red: "border-[rgba(188,43,60,0.36)] bg-[#32070c]/20 hover:border-[#dc4252]",
+  gold: "border-[rgba(212,166,58,0.36)] bg-[#111113] hover:border-[#e3bd5f]",
+  default: "border-[rgba(255,255,255,0.08)] bg-[#0b0b0c] hover:border-[rgba(255,255,255,0.18)]"
+};
+
+const valueColors = {
+  red: "text-[#dc4252]",
+  gold: "text-[#e3bd5f]",
+  default: "text-[#f3f3ef]"
+};
+---
+
+<div class={`p-3.5 rounded-xl border transition-colors duration-200 flex flex-col justify-center space-y-1 ${variants[variant]}`}>
+  <div class={`text-sm sm:text-base font-bold font-code tracking-tight ${valueColors[variant]}`}>
+    {value}
+  </div>
+  <div class="text-[10px] sm:text-xs text-[#b7b7b0] font-code uppercase tracking-wider">
+    {label}
+  </div>
+  {detail && (
+    <div class="text-[10px] text-[#777871] font-sans leading-tight pt-0.5">
+      {detail}
+    </div>
+  )}
+</div>

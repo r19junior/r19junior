@@ -1,0 +1,63 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+import { EXPERIENCE } from '../../data/portfolio';
+---
+
+<section id="experiencia" class="py-24 relative overflow-hidden bg-[#070707] border-t border-[rgba(255,255,255,0.08)]">
+  <div class="site-container">
+    
+    <SectionHeading 
+      eyebrow="03. TRAYECTORIA & COMUNIDAD"
+      title="Experiencia, Liderazgo y"
+      gradientText="Participación"
+      description="Compromiso activo con la representación estudiantil, la coordinación de equipos y el desarrollo de software en proyectos universitarios."
+    />
+
+    <!-- Línea de tiempo limpia y metálica -->
+    <div class="max-w-4xl mx-auto space-y-10 relative before:absolute before:inset-0 before:left-3.5 sm:before:left-4 before:w-0.5 before:bg-[rgba(255,255,255,0.14)]">
+      {EXPERIENCE.map((exp) => (
+        <div class="relative pl-10 sm:pl-12 group">
+          
+          <!-- Punto indicador luminoso -->
+          <div class="absolute left-1.5 sm:left-2 top-2.5 w-4 h-4 rounded-full bg-[#030303] border-2 border-[#bc2b3c] group-hover:bg-[#dc4252] group-hover:scale-110 transition-all shadow-md"></div>
+          
+          <div class="p-6 sm:p-8 rounded-3xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] group-hover:border-[rgba(188,43,60,0.42)] transition-all space-y-4 shadow-xl">
+            
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-[rgba(255,255,255,0.08)] pb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-heading font-bold text-[#f8f8f6] group-hover:text-[#dc4252] transition-colors">
+                  {exp.title}
+                </h3>
+                <div class="text-xs sm:text-sm font-semibold text-[#e3bd5f] font-code mt-0.5">
+                  @ {exp.organization}
+                </div>
+              </div>
+              
+              {exp.period && (
+                <span class="text-xs font-code text-[#b7b7b0] bg-[#111113] px-3.5 py-1.5 rounded-full w-fit border border-[rgba(255,255,255,0.08)] shrink-0">
+                  {exp.period}
+                </span>
+              )}
+            </div>
+
+            <p class="text-sm sm:text-base text-[#b7b7b0] leading-relaxed font-sans">
+              {exp.description}
+            </p>
+
+            <ul class="space-y-2.5 pt-2 font-sans">
+              {exp.highlights.map((item) => (
+                <li class="flex items-start gap-3 text-xs sm:text-sm text-[#777871]">
+                  <Icon name="check" class="w-4 h-4 text-[#dc4252] shrink-0 mt-0.5" />
+                  <span class="text-[#b7b7b0]">{item}</span>
+                </li>
+              ))}
+            </ul>
+
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

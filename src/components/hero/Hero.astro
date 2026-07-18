@@ -1,0 +1,108 @@
+---
+import { PERSONAL_INFO } from '../../data/portfolio';
+import fs from 'node:fs';
+import path from 'node:path';
+import HeroSignalPaths from './HeroSignalPaths.astro';
+import HeroTyping from './HeroTyping.astro';
+import HeroDiagnosticPanel from './HeroDiagnosticPanel.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import Button from '../ui/Button.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+
+// El botón de CV es obligatorio en la estructura del portafolio perfecto (bloque 3.4 y 7)
+const hasCvFile = true;
+---
+
+<section id="inicio" class="relative min-h-[100svh] flex items-center pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+  {/* Fondo de curvas de señal observabilidad */}
+  <HeroSignalPaths />
+
+  <div class="site-container relative z-10 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      
+      {/* Columna de Texto Principal (7 columnas) */}
+      <div class="lg:col-span-7 space-y-6 text-left">
+        
+        {/* Insignias de Estado e Identidad */}
+        <div class="flex flex-wrap items-center gap-3">
+          <StatusBadge status={PERSONAL_INFO.availabilityBadge} dotColor="gold" />
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111113] border border-[rgba(255,255,255,0.08)] text-xs font-code text-[#b7b7b0]">
+            <span class="text-[#dc4252] font-semibold">UCSP</span>
+            <span>·</span>
+            <span>{PERSONAL_INFO.location}</span>
+          </div>
+        </div>
+
+        {/* Presentación del Nombre y Especialidad */}
+        <div class="space-y-1">
+          <div class="text-sm sm:text-base font-code font-bold tracking-widest text-[#dc4252] uppercase">
+            // {PERSONAL_INFO.fullName}
+          </div>
+          <div class="text-xs sm:text-sm font-code text-[#e3bd5f]">
+            {PERSONAL_INFO.roleTitle}
+          </div>
+        </div>
+
+        {/* Título Principal H1 único y accesible con el efecto de escritura para 'crash' */}
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-heading font-extrabold tracking-tight text-[#f8f8f6] leading-[1.08]">
+          Construyo software, algoritmos y soluciones tecnológicas antes de que el sistema haga <HeroTyping />.
+        </h1>
+
+        {/* Descripción corta */}
+        <p class="text-sm sm:text-base md:text-lg text-[#b7b7b0] font-sans max-w-2xl leading-relaxed">
+          {PERSONAL_INFO.description}
+        </p>
+
+        {/* CTAs del Hero */}
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <Button href="#proyectos" variant="metal-red" size="lg">
+            <span>Explorar Proyectos y Algoritmos</span>
+          </Button>
+          
+          <Button href="#contacto" variant="secondary" size="lg">
+            <span>Iniciar Contacto</span>
+          </Button>
+
+          {hasCvFile && (
+            <Button href={PERSONAL_INFO.cvPath} target="_blank" rel="noopener noreferrer" variant="outline" size="md">
+              <span>Descargar CV (.pdf)</span>
+            </Button>
+          )}
+        </div>
+
+        {/* Redes Sociales Profesionales Prioritarias */}
+        <div class="pt-6 border-t border-[rgba(255,255,255,0.08)] space-y-2.5">
+          <div class="text-[11px] font-code uppercase tracking-wider text-[#777871]">
+            // Redes Profesionales y Perfiles Algorítmicos
+          </div>
+          <SocialLinks category="professional" compact={false} showLabel={false} />
+        </div>
+
+      </div>
+
+      {/* Columna Visual de Observabilidad / Telemetría (5 columnas) */}
+      <div class="lg:col-span-5 w-full flex flex-col justify-center space-y-6">
+        <HeroDiagnosticPanel />
+
+        {/* Tarjetas Rápida de Hitos / Observabilidad en Vivo */}
+        <div class="grid grid-cols-2 gap-3 font-code text-xs">
+          <div class="p-3.5 rounded-xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#dc4252] animate-ping shrink-0"></span>
+            <div>
+              <div class="font-bold text-[#f3f3ef]">ChromaDB 0.6.3</div>
+              <div class="text-[11px] text-[#777871]">Core Modificado</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#e3bd5f] shrink-0"></span>
+            <div>
+              <div class="font-bold text-[#f3f3ef]">2,000 Vectores</div>
+              <div class="text-[11px] text-[#777871]">Persistencia BKD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,134 @@
+---
+---
+
+<div class="absolute inset-0 overflow-hidden pointer-events-none select-none z-0" aria-hidden="true">
+  <svg
+    class="w-full h-full opacity-40 sm:opacity-55 transition-opacity duration-1000"
+    style="mask-image: linear-gradient(105deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.75) 100%); -webkit-mask-image: linear-gradient(105deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.75) 100%);"
+    viewBox="0 0 1440 900"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    preserveAspectRatio="xMidYMid slice"
+  >
+    <defs>
+      {/* Gradiente principal rojo vino a cian/dorado */}
+      <linearGradient id="signal-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#32070c" stop-opacity="0.6" />
+        <stop offset="45%" stop-color="#a31f30" stop-opacity="0.7" />
+        <stop offset="75%" stop-color="#dc4252" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#d4a63a" stop-opacity="0.3" />
+      </linearGradient>
+
+      {/* Gradiente secundario profundo */}
+      <linearGradient id="signal-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#0b0b0c" stop-opacity="0.7" />
+        <stop offset="30%" stop-color="#68101b" stop-opacity="0.6" />
+        <stop offset="70%" stop-color="#bc2b3c" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#030303" stop-opacity="0.1" />
+      </linearGradient>
+
+      {/* Gradiente de acento dorado/plateado */}
+      <linearGradient id="signal-grad-3" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#4b0b13" stop-opacity="0.5" />
+        <stop offset="50%" stop-color="#d4a63a" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#71747a" stop-opacity="0.2" />
+      </linearGradient>
+
+      {/* Rutas maestras para cintas y textos (ajustadas para no cruzar el centro exacto del texto) */}
+      <path id="path-trace-1" d="M-100,240 C280,180 520,480 880,340 C1240,200 1380,520 1580,440" />
+      <path id="path-trace-2" d="M-150,720 C340,820 640,520 980,660 C1340,800 1480,400 1600,340" />
+      <path id="path-trace-3" d="M-50,480 C400,310 700,710 1120,500 C1380,370 1490,620 1650,570" />
+    </defs>
+
+    {/* Cintas abstractas de grosor moderado y opacidad controlada */}
+    <g class="signal-ribbons">
+      <path
+        d="M-100,240 C280,180 520,480 880,340 C1240,200 1380,520 1580,440"
+        stroke="url(#signal-grad-1)"
+        stroke-width="40"
+        stroke-linecap="round"
+        class="opacity-40 signal-flow-1"
+      />
+      <path
+        d="M-150,720 C340,820 640,520 980,660 C1340,800 1480,400 1600,340"
+        stroke="url(#signal-grad-2)"
+        stroke-width="32"
+        stroke-linecap="round"
+        class="opacity-35 signal-flow-2"
+      />
+      <path
+        d="M-50,480 C400,310 700,710 1120,500 C1380,370 1490,620 1650,570"
+        stroke="url(#signal-grad-3)"
+        stroke-width="24"
+        stroke-linecap="round"
+        class="opacity-30 signal-flow-3"
+      />
+
+      {/* Líneas láser finas superpuestas */}
+      <path
+        d="M-100,240 C280,180 520,480 880,340 C1240,200 1380,520 1580,440"
+        stroke="#dc4252"
+        stroke-width="1.2"
+        stroke-dasharray="12 8"
+        class="opacity-35"
+      />
+      <path
+        d="M-150,720 C340,820 640,520 980,660 C1340,800 1480,400 1600,340"
+        stroke="#e3bd5f"
+        stroke-width="1.2"
+        stroke-dasharray="8 6"
+        class="opacity-30"
+      />
+    </g>
+
+    {/* Textos técnicos incrustados en las rutas como marca de agua sutil (opacity 20%, color gris oscuro/rojo vino) */}
+    <g class="font-code font-normal text-[11px] tracking-widest uppercase opacity-25 fill-[#94958e]">
+      <text dy="-10">
+        <textPath href="#path-trace-1" startOffset="5%">
+          HNSW · vector search · runtime · query timeout · BKD storage · search_ef · construction_ef · graph nodes
+        </textPath>
+      </text>
+      <text dy="-8">
+        <textPath href="#path-trace-2" startOffset="12%">
+          binary store · latency · index rebuild · memory path · backend logic · debug trace · ChromaDB core · M: 16
+        </textPath>
+      </text>
+      <text dy="-6">
+        <textPath href="#path-trace-3" startOffset="20%">
+          micro kd-tree · query runtime · BKD binary store · vector distance · Cosine · L2 · SIMD instructions
+        </textPath>
+      </text>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .signal-flow-1 {
+    stroke-dasharray: 1200;
+    animation: signal-flow 28s linear infinite;
+  }
+  .signal-flow-2 {
+    stroke-dasharray: 1400;
+    animation: signal-flow 34s linear infinite reverse;
+  }
+  .signal-flow-3 {
+    stroke-dasharray: 1000;
+    animation: signal-flow 24s linear infinite;
+  }
+
+  @media (max-width: 768px) {
+    /* En móvil se reducen grosores y se desactiva animación pesada de cintas */
+    .signal-flow-1, .signal-flow-2, .signal-flow-3 {
+      stroke-width: 24px !important;
+      animation: none !important;
+      stroke-dasharray: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .signal-flow-1, .signal-flow-2, .signal-flow-3 {
+      animation: none !important;
+      stroke-dasharray: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,110 @@
+/* ==========================================
+   SISTEMA DE TOKENS CENTRALIZADOS
+   Identidad: Negro + Rojo Metálico + Dorado + Plateado + Blanco
+   ========================================== */
+
+:root {
+  --color-black-950: #030303;
+  --color-black-900: #070707;
+  --color-black-850: #0b0b0c;
+  --color-black-800: #111113;
+  --color-black-750: #171719;
+
+  --color-red-950: #32070c;
+  --color-red-900: #4b0b13;
+  --color-red-800: #68101b;
+  --color-red-700: #851725;
+  --color-red-600: #a31f30;
+  --color-red-500: #bc2b3c;
+  --color-red-400: #dc4252;
+
+  --color-gold-700: #9d741f;
+  --color-gold-600: #b98c2c;
+  --color-gold-500: #d4a63a;
+  --color-gold-400: #e3bd5f;
+
+  --color-silver-700: #71747a;
+  --color-silver-600: #92969e;
+  --color-silver-500: #b7bcc4;
+  --color-silver-400: #d1d5dc;
+
+  --color-white: #f8f8f6;
+  --color-text-primary: #f3f3ef;
+  --color-text-secondary: #b7b7b0;
+  --color-text-muted: #777871;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-border-red: rgba(188, 43, 60, 0.42);
+  --color-border-gold: rgba(212, 166, 58, 0.36);
+
+  --shadow-red:
+    0 0 20px rgba(188, 43, 60, 0.12),
+    0 0 80px rgba(104, 16, 27, 0.10);
+
+  --shadow-gold:
+    0 0 18px rgba(212, 166, 58, 0.12);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  --container: 86rem;
+  --header-height: 4.75rem;
+}
+
+/* ==========================================
+   UTILIDADES DE RELIEVE Y GRADIENTE METÁLICO
+   ========================================== */
+
+.metal-red {
+  background:
+    linear-gradient(
+      115deg,
+      #4b0b13 0%,
+      #a31f30 34%,
+      #dc4252 48%,
+      #851725 62%,
+      #32070c 100%
+    );
+}
+
+.text-metal-red {
+  background:
+    linear-gradient(
+      110deg,
+      #68101b 0%,
+      #dc4252 32%,
+      #f06a75 47%,
+      #a31f30 64%,
+      #4b0b13 100%
+    );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.border-metal-red {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#0b0b0c, #0b0b0c) padding-box,
+    linear-gradient(
+      120deg,
+      rgba(104, 16, 27, 0.4),
+      rgba(220, 66, 82, 0.9),
+      rgba(75, 11, 19, 0.4)
+    ) border-box;
+}
+
+/* Estilos de Contenedor */
+.site-container {
+  width: min(calc(100% - 2rem), var(--container));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .site-container {
+    width: min(calc(100% - 4rem), var(--container));
+  }
+}

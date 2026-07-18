@@ -1,0 +1,102 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import TechBadge from '../ui/TechBadge.astro';
+import { EDUCATION } from '../../data/portfolio';
+---
+
+<section id="educacion" class="py-24 relative overflow-hidden bg-[#030303]">
+  <div class="site-container">
+    
+    <SectionHeading 
+      eyebrow="07. FORMACIÓN ACADÉMICA"
+      title="Educación superior en"
+      gradientText="Ciencia de la Computación"
+      description="Formación teórica y práctica en la Universidad Católica San Pablo, con una malla curricular enfocada en los principios fundamentales matemáticos y algorítmicos."
+    />
+
+    <div class="max-w-4xl mx-auto">
+      <div class="rounded-3xl p-8 sm:p-10 bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(188,43,60,0.42)] transition-all duration-300 shadow-2xl relative overflow-hidden">
+        
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 border-b border-[rgba(255,255,255,0.08)] pb-6 mb-6">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#32070c]/60 border border-[#bc2b3c]/60 text-[#f3f3ef] font-code text-xs font-semibold">
+              // INSTITUCIÓN UNIVERSITARIA
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#f8f8f6] tracking-tight">
+              {EDUCATION.institution}
+            </h3>
+            <div class="text-lg font-bold text-[#e3bd5f] font-code">
+              {EDUCATION.degree}
+            </div>
+          </div>
+
+          <div class="flex flex-col md:items-end gap-1.5 shrink-0 font-code text-sm">
+            <span class="text-[#f8f8f6] font-semibold bg-[#111113] px-3.5 py-1.5 rounded-xl border border-[rgba(255,255,255,0.08)]">
+              {EDUCATION.location}
+            </span>
+            <span class="text-[#b7b7b0] text-xs mt-1">
+              En curso · Formación de pregrado
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <p class="text-[#b7b7b0] text-base sm:text-lg leading-relaxed font-sans">
+            {EDUCATION.description}
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="text-xs font-code uppercase tracking-wider text-[#777871]">
+              // Áreas Clave del Plan de Estudios
+            </div>
+            <div class="flex flex-wrap gap-2">
+              {EDUCATION.areas.map((area) => (
+                <TechBadge text={area} variant="metal" />
+              ))}
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      {/* Bloques de Formación Complementaria e Idiomas (Bloque 3.9 y 5.12 de la Guía) */}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+        
+        <div class="rounded-2xl p-6 bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] space-y-3 hover:border-[rgba(188,43,60,0.42)] transition-colors">
+          <div class="flex items-center gap-2 text-xs font-code font-bold text-[#dc4252] uppercase tracking-wider">
+            <span>[+]</span>
+            <span>Formación Complementaria & Autodidacta</span>
+          </div>
+          <p class="text-xs text-[#b7b7b0] font-sans leading-snug">
+            Investigación con documentación oficial y papers en:
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-[#111113] border border-[rgba(255,255,255,0.08)] text-xs font-code text-[#f3f3ef]">C++ / HNSW</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#111113] border border-[rgba(255,255,255,0.08)] text-xs font-code text-[#f3f3ef]">Elixir & OTP</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#111113] border border-[rgba(255,255,255,0.08)] text-xs font-code text-[#f3f3ef]">Haskell</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#111113] border border-[rgba(255,255,255,0.08)] text-xs font-code text-[#f3f3ef]">Diseño UI/UX</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-6 bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] space-y-3 hover:border-[#e3bd5f]/40 transition-colors">
+          <div class="flex items-center gap-2 text-xs font-code font-bold text-[#e3bd5f] uppercase tracking-wider">
+            <span>[🌐]</span>
+            <span>Idiomas & Lectura Técnica</span>
+          </div>
+          <ul class="space-y-2 pt-1 font-code text-xs">
+            <li class="flex items-center justify-between p-2 rounded-xl bg-[#030303]/80 border border-[rgba(255,255,255,0.05)]">
+              <span class="font-bold text-[#f8f8f6]">Español</span>
+              <span class="text-[#e3bd5f]">Nativo / Profesional</span>
+            </li>
+            <li class="flex items-center justify-between p-2 rounded-xl bg-[#030303]/80 border border-[rgba(255,255,255,0.05)]">
+              <span class="font-bold text-[#f8f8f6]">Inglés</span>
+              <span class="text-[#b7b7b0]">Intermedio / Lectura técnica & Docs</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

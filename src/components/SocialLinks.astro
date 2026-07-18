@@ -1,0 +1,18 @@
+---
+import SocialLinksUI from './ui/SocialLinks.astro';
+
+interface Props {
+  category?: "professional" | "social";
+  compact?: boolean;
+  showLabel?: boolean;
+  showUsername?: boolean;
+  variant?: "default" | "grid" | "footer";
+  includeNames?: string[];
+  excludeNames?: string[];
+  class?: string;
+}
+
+const props = Astro.props;
+---
+
+<SocialLinksUI {...props} />

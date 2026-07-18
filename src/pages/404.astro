@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { PERSONAL_INFO } from '../data/portfolio';
+---
+
+<Layout title={`Página no encontrada | ${PERSONAL_INFO.fullName}`}>
+  <Header />
+  
+  <main class="min-h-[85svh] flex items-center justify-center py-32 px-4 bg-[#030303] relative overflow-hidden">
+    <!-- Brillo radial de error o alerta algorítmica -->
+    <div class="absolute w-[500px] h-[500px] rounded-full bg-[#68101b]/20 blur-[160px] pointer-events-none -z-10" aria-hidden="true"></div>
+
+    <div class="max-w-2xl w-full rounded-3xl p-8 sm:p-12 bg-[#0b0b0c] border border-[rgba(188,43,60,0.42)] text-center space-y-8 shadow-[0_0_60px_rgba(104,16,27,0.3)] backdrop-blur-2xl">
+      
+      <div class="w-20 h-20 rounded-2xl bg-[#32070c] border border-[#bc2b3c] flex items-center justify-center mx-auto text-[#dc4252] font-code text-2xl font-bold shadow-inner">
+        404
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="text-3xl sm:text-4xl font-heading font-extrabold text-[#f8f8f6] tracking-tight">
+          // ERROR 404: VECTOR NOT FOUND
+        </h1>
+        <p class="text-[#b7b7b0] text-sm sm:text-base max-w-md mx-auto font-sans leading-relaxed">
+          La ruta que intentas consultar no existe en la estructura de este servidor o el índice HNSW no la ha localizado en el árbol BKD.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-[#030303] border border-[rgba(255,255,255,0.08)] font-code text-xs text-[#777871] text-left space-y-2 shadow-inner">
+        <div class="flex items-center gap-2"><span class="text-[#dc4252] font-bold">$</span> <span>query:</span> <span class="text-[#e3bd5f]" id="current-path">/unknown_vector</span></div>
+        <div class="flex items-center gap-2"><span class="text-[#dc4252] font-bold">$</span> <span>index_status:</span> <span class="text-rose-400">404 Not Found in kd-tree (0.002 ms)</span></div>
+        <div class="flex items-center gap-2"><span class="text-[#dc4252] font-bold">$</span> <span>suggestion:</span> <span class="text-[#f3f3ef]">return_to_entry_point()</span></div>
+      </div>
+
+      <div class="pt-2">
+        <a 
+          href="/" 
+          class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl metal-red text-[#f8f8f6] font-code font-bold text-sm shadow-lg hover:brightness-110 active:scale-[0.98] transition-all min-h-[44px]"
+        >
+          <span>&larr;</span>
+          <span>Volver a la página principal</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const pathSpan = document.getElementById('current-path');
+  if (pathSpan && typeof window !== 'undefined') {
+    pathSpan.textContent = window.location.pathname;
+  }
+</script>

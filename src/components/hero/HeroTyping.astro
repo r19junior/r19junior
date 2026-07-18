@@ -1,0 +1,133 @@
+---
+---
+
+<span id="hero-typing-container" class="typing-wrapper inline-flex items-center">
+  <span
+    class="typing-word text-metal-red font-extrabold tracking-tight"
+    data-typing-text="crash"
+    aria-label="crash"
+  >
+    <span aria-hidden="true" data-type-target>crash</span>
+  </span>
+  <span
+    class="typing-cursor animate-cursor-blink"
+    aria-hidden="true"
+  ></span>
+</span>
+
+<style>
+  .typing-wrapper {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .typing-word {
+    display: inline-block;
+    min-width: 5.2ch;
+    text-align: left;
+  }
+
+  .typing-cursor {
+    display: inline-block;
+    width: 0.075em;
+    height: 0.82em;
+    background: var(--color-gold-400);
+    vertical-align: -0.04em;
+    margin-left: 4px;
+    box-shadow: 0 0 10px rgba(227, 189, 95, 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .typing-cursor {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script>
+  function initTypingEffect() {
+    const element = document.querySelector<HTMLElement>("[data-typing-text]");
+    if (!element) return;
+
+    // Verificar si ya se inicializó para evitar ejecuciones duplicadas
+    if (element.dataset.initialized === "true") return;
+    element.dataset.initialized = "true";
+
+    const text = element.dataset.typingText ?? "crash";
+    const target = element.querySelector<HTMLElement>("[data-type-target]");
+    if (!target) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const words = ["crash", "BUILD", "CODE", "OPTIMIZE", "CREATE"];
+    let wordIndex = 0;
+
+    if (reducedMotion) {
+      target.textContent = "crash";
+      return;
+    }
+
+    const typeWord = (text: string, onComplete: () => void) => {
+      target.textContent = "";
+      let charIndex = 0;
+
+      const typeNextChar = () => {
+        target.textContent = text.slice(0, charIndex + 1);
+        charIndex += 1;
+
+        if (charIndex < text.length) {
+          const delay = 85 + Math.random() * 30;
+          window.setTimeout(typeNextChar, delay);
+        } else {
+          window.setTimeout(onComplete, 2200);
+        }
+      };
+
+      typeNextChar();
+    };
+
+    const eraseWord = (onComplete: () => void) => {
+      let text = target.textContent || "";
+      let charIndex = text.length;
+
+      const eraseNextChar = () => {
+        text = text.slice(0, charIndex - 1);
+        target.textContent = text;
+        charIndex -= 1;
+
+        if (charIndex > 0) {
+          window.setTimeout(eraseNextChar, 40);
+        } else {
+          target.textContent = "";
+          window.setTimeout(onComplete, 300);
+        }
+      };
+
+      eraseNextChar();
+    };
+
+    const cycle = () => {
+      typeWord(words[wordIndex], () => {
+        eraseWord(() => {
+          wordIndex = (wordIndex + 1) % words.length;
+          cycle();
+        });
+      });
+    };
+
+    // Retraso inicial de 2000 ms manteniendo "crash" al inicio para SSR y tests E2E
+    window.setTimeout(() => {
+      eraseWord(() => {
+        wordIndex = 1; // Pasamos a "BUILD" y continuamos el ciclo
+        cycle();
+      });
+    }, 2500);
+  }
+
+  // Soporte tanto para carga inicial como para navegación con Astro (si hubiera view transitions en el futuro)
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTypingEffect);
+  } else {
+    initTypingEffect();
+  }
+</script>

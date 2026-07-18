@@ -1,0 +1,212 @@
+---
+import type { Project } from '../../data/portfolio';
+import TechBadge from './TechBadge.astro';
+import MetricCard from './MetricCard.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: Project;
+  isBentoSpan?: boolean;
+  variant?: "featured" | "standard" | "compact" | "future";
+}
+
+const { project, isBentoSpan = false, variant = project.featured ? "featured" : "standard" } = Astro.props;
+
+const isFullSpan = isBentoSpan || variant === "featured";
+---
+
+<article class={`project-card group flex flex-col justify-between p-6 sm:p-8 transition-all duration-300 ${
+  isFullSpan ? 'lg:col-span-12 space-y-6' : 'lg:col-span-6 space-y-6 flex flex-col justify-between'
+}`}>
+  {/* Contenido principal organizado de forma estructurada y legible */}
+  <div class="flex flex-col justify-between space-y-6 flex-1">
+    <div class="space-y-5">
+      
+      {/* Barra superior de metadatos e identificación */}
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[rgba(255,255,255,0.08)]">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="text-xs font-code text-[#dc4252] font-semibold tracking-wider uppercase">
+            {project.category}
+          </span>
+          <span class="text-[#71747a] font-code text-xs">/</span>
+          <span class="text-[#777871] font-code text-xs">
+            // {project.slug}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          {project.featured && (
+            <span class="px-3 py-1 rounded-full text-xs font-code bg-[#32070c]/80 text-[#f3f3ef] border border-[#bc2b3c]/60 font-bold flex items-center gap-2 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-[#dc4252] animate-ping"></span>
+              PROYECTO ARQUITECTÓNICO CORE
+            </span>
+          )}
+          <span class="px-2.5 py-0.5 rounded text-[11px] font-code bg-[#111113] text-[#b7b7b0] border border-[rgba(255,255,255,0.08)]">
+            {project.status === 'completado' ? '✔ Completado' : project.status}
+          </span>
+        </div>
+      </div>
+
+      {/* Título y Subtítulo */}
+      <div class="space-y-1.5">
+        <h3 class="text-xl sm:text-2xl lg:text-3xl font-heading font-extrabold text-[#f8f8f6] group-hover:text-[#dc4252] transition-colors duration-200 leading-tight">
+          {project.title}
+        </h3>
+        {project.subtitle && (
+          <p class="text-xs sm:text-sm font-code text-[#e3bd5f] font-medium">
+            {project.subtitle}
+          </p>
+        )}
+      </div>
+
+      {/* Descripción clara y legible */}
+      <p class="text-sm sm:text-base text-[#b7b7b0] font-sans leading-relaxed">
+        {project.description}
+      </p>
+
+      {/* Cuadrícula de Especificaciones Arquitectónicas (2 columnas y compacta) */}
+      {(project.problem || project.solution || project.responsibility || project.result) && (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
+          {project.problem && (
+            <div class="p-3 rounded-xl bg-[#110809]/60 border border-[#bc2b3c]/25 space-y-1">
+              <div class="text-[11px] font-code font-bold text-[#dc4252] flex items-center gap-1.5 uppercase tracking-wide">
+                <span>[!] Desafío</span>
+              </div>
+              <p class="text-xs text-[#d1d1ca] font-sans leading-snug">
+                {project.problem}
+              </p>
+            </div>
+          )}
+
+          {project.solution && (
+            <div class="p-3 rounded-xl bg-[#0c0d0b]/60 border border-[#e3bd5f]/25 space-y-1">
+              <div class="text-[11px] font-code font-bold text-[#e3bd5f] flex items-center gap-1.5 uppercase tracking-wide">
+                <span>[✔] Solución</span>
+              </div>
+              <p class="text-xs text-[#d1d1ca] font-sans leading-snug">
+                {project.solution}
+              </p>
+            </div>
+          )}
+
+          {project.responsibility && (
+            <div class="p-3 rounded-xl bg-[#111113]/60 border border-[rgba(255,255,255,0.1)] space-y-1">
+              <div class="text-[11px] font-code font-bold text-[#f3f3ef] flex items-center gap-1.5 uppercase tracking-wide">
+                <span>[★] Rol / Autoría</span>
+              </div>
+              <p class="text-xs text-[#b7b7b0] font-sans leading-snug">
+                {project.responsibility}
+              </p>
+            </div>
+          )}
+
+          {project.result && (
+            <div class="p-3 rounded-xl bg-[#0a0f0d]/60 border border-emerald-500/25 space-y-1">
+              <div class="text-[11px] font-code font-bold text-emerald-400 flex items-center gap-1.5 uppercase tracking-wide">
+                <span>[📈] Resultado</span>
+              </div>
+              <p class="text-xs text-[#d1d1ca] font-sans leading-snug">
+                {project.result}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Métricas cuantitativas verificables si existen */}
+      {project.metrics && project.metrics.length > 0 && (
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+          {project.metrics.map((m, idx) => (
+            <MetricCard 
+              label={m.label} 
+              value={m.value} 
+              detail={m.detail} 
+              variant={idx === 1 || idx === 2 ? "red" : idx === 3 ? "gold" : "default"} 
+            />
+          ))}
+        </div>
+      )}
+    </div>
+
+    {/* Stack tecnológico y barra de acciones e interacciones */}
+    <div class="space-y-5 pt-5 border-t border-[rgba(255,255,255,0.08)] mt-6">
+      <div>
+        <div class="text-[11px] font-code text-[#777871] uppercase tracking-wider mb-2.5">
+          Stack Tecnológico Utilizado:
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          {project.technologies.map((t) => (
+            <TechBadge text={t} variant={t.includes("C++") || t.includes("ChromaDB") || t.includes("BKD") || t.includes("Python") || t.includes("Elixir") ? "metal" : "default"} />
+          ))}
+        </div>
+      </div>
+
+      {(project.demo || project.repository) && (
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          {project.demo && (
+            <a 
+              href={project.demo} 
+              target={project.demo.startsWith("#") ? "_self" : "_blank"} 
+              rel={project.demo.startsWith("#") ? undefined : "noopener noreferrer"} 
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl metal-red text-white text-xs sm:text-sm font-code font-bold shadow-md hover:brightness-110 transition-all min-h-[44px]"
+            >
+              <span>Ejecutar Consola / Demo</span>
+              <Icon name="external" class="w-3.5 h-3.5" />
+            </a>
+          )}
+          {project.repository && (
+            <a 
+              href={project.repository} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111113] border border-[rgba(255,255,255,0.14)] text-[#f3f3ef] text-xs sm:text-sm font-code font-medium hover:bg-[#171719] hover:border-[#bc2b3c] transition-all min-h-[44px]"
+            >
+              <Icon name="github" class="w-4 h-4" />
+              <span>Código Fuente</span>
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255,255,255,0.035),
+        rgba(255, 255, 255, 0.008)
+      ),
+      var(--color-black-850);
+    border: 1px solid var(--color-border);
+    box-shadow:
+      inset 0 1px rgba(255, 255, 255, 0.035),
+      0 24px 80px rgba(0, 0, 0, 0.34);
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-border-red);
+  }
+
+  .project-card::before {
+    content: "";
+    position: absolute;
+    inset: auto -15% -40% auto;
+    width: 20rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle,
+        rgba(188, 43, 60, 0.16),
+        transparent 68%
+      );
+    pointer-events: none;
+  }
+</style>

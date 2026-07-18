@@ -1,0 +1,100 @@
+---
+import { socialLinks } from '../../data/portfolio';
+import Icon from './Icon.astro';
+
+interface Props {
+  category?: "professional" | "social";
+  compact?: boolean;
+  showLabel?: boolean;
+  showUsername?: boolean;
+  variant?: "default" | "grid" | "footer";
+  includeNames?: string[];
+  excludeNames?: string[];
+  class?: string;
+}
+
+const {
+  category,
+  compact = false,
+  showLabel = false,
+  showUsername = false,
+  variant = "default",
+  includeNames,
+  excludeNames,
+  class: className = ""
+} = Astro.props;
+
+let filteredLinks = socialLinks;
+
+if (category) {
+  filteredLinks = filteredLinks.filter((link) => link.category === category);
+}
+if (includeNames && includeNames.length > 0) {
+  filteredLinks = filteredLinks.filter((link) => includeNames.includes(link.name));
+}
+if (excludeNames && excludeNames.length > 0) {
+  filteredLinks = filteredLinks.filter((link) => !excludeNames.includes(link.name));
+}
+---
+
+{variant === "grid" ? (
+  <div class={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 ${className}`}>
+    {filteredLinks.map((link) => (
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={link.ariaLabel || link.label}
+        class="group p-4 rounded-2xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] hover:border-[#bc2b3c]/60 transition-all duration-200 flex items-center gap-3.5 min-h-[56px] focus:outline-none focus:ring-2 focus:ring-[#bc2b3c]"
+      >
+        <div class="w-10 h-10 rounded-xl bg-[#111113] border border-[rgba(255,255,255,0.08)] flex items-center justify-center text-[#f3f3ef] group-hover:metal-red group-hover:text-white group-hover:border-transparent transition-all">
+          <Icon name={link.icon} class="w-5 h-5" />
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-sm font-heading font-bold text-[#f3f3ef] truncate group-hover:text-[#dc4252] transition-colors">
+            {link.name}
+          </span>
+          {(showUsername || showLabel) && (
+            <span class="text-xs font-code text-[#b7b7b0] truncate">
+              {link.username || link.label}
+            </span>
+          )}
+        </div>
+      </a>
+    ))}
+  </div>
+) : variant === "footer" ? (
+  <div class={`flex flex-wrap items-center gap-2.5 ${className}`}>
+    {filteredLinks.map((link) => (
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={link.ariaLabel || link.label}
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#111113] border border-[rgba(255,255,255,0.08)] hover:bg-[#171719] hover:border-[rgba(255,255,255,0.18)] text-xs font-code text-[#b7b7b0] hover:text-[#f3f3ef] transition-colors min-h-[44px]"
+      >
+        <Icon name={link.icon} class="w-4 h-4" />
+        <span>{link.name}</span>
+      </a>
+    ))}
+  </div>
+) : (
+  <div class={`flex flex-wrap items-center gap-2.5 ${className}`}>
+    {filteredLinks.map((link) => (
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={link.ariaLabel || link.label}
+        class={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] hover:border-[#bc2b3c]/60 text-xs sm:text-sm font-code text-[#f3f3ef] transition-all duration-200 min-h-[44px] ${
+          compact ? 'px-3 py-2 text-xs' : ''
+        }`}
+      >
+        <Icon name={link.icon} class="w-4 h-4 text-[#dc4252]" />
+        {(showLabel || showUsername || !compact) && (
+          <span>{showUsername && link.username ? link.username : link.name}</span>
+        )}
+      </a>
+    ))}
+  </div>
+)}

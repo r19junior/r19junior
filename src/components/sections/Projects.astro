@@ -1,0 +1,28 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import { PROJECTS } from '../../data/portfolio';
+---
+
+<section id="proyectos" class="py-24 relative overflow-hidden bg-[#030303]">
+  <div class="site-container">
+    
+    <SectionHeading 
+      eyebrow="04. PROYECTOS Y SISTEMAS"
+      title="Desarrollo de sistemas complejos y"
+      gradientText="algoritmos verificables"
+      description="Selección de proyectos donde la algorítmica de bajo nivel en C++ y Python se encuentra con sistemas concurrentes, simulación matemática y visualización web."
+    />
+
+    <!-- Bento Grid 12 Columnas -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
+      {PROJECTS.map((project, index) => {
+        const isBentoSpan = index === 0;
+        return (
+          <ProjectCard project={project} isBentoSpan={isBentoSpan} />
+        );
+      })}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,238 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+import { PERSONAL_INFO } from '../../data/portfolio';
+---
+
+<section id="backend-demo" class="py-24 relative bg-[#070707] border-t border-b border-[rgba(255,255,255,0.08)]">
+  <div class="site-container">
+    
+    <SectionHeading 
+      eyebrow="⚡ DEMOSTRACIÓN INTERACTIVA EN VIVO"
+      title="Consola de Pruebas del"
+      gradientText="Motor Vectorial"
+      description="Ejecuta una petición HTTP real en vivo contra el endpoint del portafolio (/api/benchmark) para verificar las métricas del índice HNSW + BKD."
+      align="center"
+    />
+
+    <div class="max-w-4xl mx-auto rounded-3xl bg-[#0b0b0c] border border-[rgba(255,255,255,0.08)] shadow-2xl overflow-hidden backdrop-blur-2xl">
+      
+      <!-- Barra superior de ventana de terminal -->
+      <div class="px-6 py-4 bg-[#030303] border-b border-[rgba(255,255,255,0.08)] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-3.5 h-3.5 rounded-full bg-[#dc4252]/80 hover:brightness-125 transition-all"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-[#e3bd5f]/80 hover:brightness-125 transition-all"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-emerald-500/80 hover:brightness-125 transition-all"></div>
+          <span class="ml-3 font-code text-xs text-[#b7b7b0] font-medium">jrc_vector_engine@ucsp: ~ /cluster /test_suite</span>
+        </div>
+        
+        <div class="flex items-center gap-3">
+          <span class="flex items-center gap-1.5 text-xs font-code text-[#e3bd5f] bg-[#111113] px-2.5 py-1 rounded-md border border-[rgba(212,166,58,0.36)]">
+            <span class="w-2 h-2 rounded-full bg-[#e3bd5f] animate-pulse"></span>
+            <span>CHROMADB 0.6.3 CORE READY</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Barra de control y velocímetros de telemetría -->
+      <div class="p-6 bg-[#070707] border-b border-[rgba(255,255,255,0.08)] grid grid-cols-1 sm:grid-cols-4 gap-4 items-center">
+        
+        <div class="sm:col-span-2 flex flex-col sm:flex-row gap-3">
+          <button 
+            id="run-benchmark-btn" 
+            type="button"
+            class="w-full px-6 py-3.5 rounded-xl metal-red text-[#f8f8f6] font-code font-bold text-sm shadow-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+          >
+            <span id="btn-icon" class="w-4 h-4 flex items-center justify-center">
+              <Icon name="cpu" class="w-4 h-4" />
+            </span>
+            <span id="btn-text">Ejecutar Benchmark HNSW/BKD</span>
+          </button>
+          
+          <button 
+            id="clear-console-btn" 
+            type="button"
+            class="px-5 py-3.5 rounded-xl bg-[#111113] hover:bg-[#171719] text-[#b7b7b0] hover:text-white font-code font-medium text-sm border border-[rgba(255,255,255,0.08)] transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+          >
+            <span>Limpiar</span>
+          </button>
+        </div>
+
+        <div class="sm:col-span-2 grid grid-cols-2 gap-3 font-code">
+          <div class="p-3 rounded-xl bg-[#030303] border border-[rgba(255,255,255,0.08)]">
+            <div class="text-[10px] text-[#777871] uppercase tracking-wider">Latencia API</div>
+            <div id="live-latency" class="text-base font-bold text-[#dc4252] mt-0.5">--- ms</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#030303] border border-[rgba(255,255,255,0.08)]">
+            <div class="text-[10px] text-[#777871] uppercase tracking-wider">Vector QPS</div>
+            <div id="live-qps" class="text-base font-bold text-[#e3bd5f] mt-0.5">--- ops/s</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Pantalla de salida de terminal -->
+      <div class="p-6 font-code text-xs sm:text-sm min-h-[340px] max-h-[460px] overflow-y-auto bg-[#030303] text-[#b7b7b0] space-y-3 selection:bg-[#bc2b3c]/40" id="terminal-output">
+        
+        <div class="text-[#777871]">
+          # Consola interactiva del motor de búsqueda vectorial. Presiona el botón para consultar el rendimiento del servidor en tiempo real.
+        </div>
+        
+        <div class="flex items-center gap-2 text-[#dc4252]">
+          <span>jrc@backend:~$</span>
+          <span class="text-[#f3f3ef]">chroma-engine --status --verify-bkd</span>
+        </div>
+        
+        <div class="text-[#e3bd5f] pl-4 border-l-2 border-[rgba(212,166,58,0.4)] py-2 bg-[#111113]/60 rounded-r-lg space-y-1">
+          <div>● chroma-hnsw-custom.service - Hierarchical NSW Vector Search Engine & BKD Disk Store</div>
+          <div>&nbsp;&nbsp;Loaded: loaded (/usr/lib/chroma/hnsw_core.cpp; active)</div>
+          <div>&nbsp;&nbsp;Author: <span class="font-bold text-white">{PERSONAL_INFO.fullName} ({PERSONAL_INFO.institution})</span></div>
+          <div>&nbsp;&nbsp;Memory/Storage: <span class="text-[#dc4252] font-bold">132.81 KB BKD Binary Store</span> | Recall: <span class="text-[#e3bd5f] font-bold">99.48%</span></div>
+        </div>
+
+        <div class="flex items-center gap-2 text-[#dc4252] pt-2">
+          <span>jrc@backend:~$</span>
+          <span class="animate-pulse inline-block w-2 h-4 bg-[#dc4252]"></span>
+        </div>
+
+      </div>
+
+      <!-- Barra de estado inferior de terminal -->
+      <div class="px-6 py-3 bg-[#030303] border-t border-[rgba(255,255,255,0.08)] flex items-center justify-between text-[11px] font-code text-[#777871]">
+        <div class="flex items-center gap-4">
+          <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#dc4252]"></span>
+            <span class="text-[#b7b7b0]">Astro Edge API</span>
+          </span>
+          <span class="hidden sm:inline text-[#777871]">|</span>
+          <span class="hidden sm:inline text-[#b7b7b0]">Dim: 16-D / 2000 vectors</span>
+        </div>
+        <div>
+          <span id="request-counter" class="text-[#b7b7b0]">Consultas realizadas: 0</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function initBackendDemo() {
+    const runBtn = document.getElementById('run-benchmark-btn');
+    const clearBtn = document.getElementById('clear-console-btn');
+    const terminal = document.getElementById('terminal-output');
+    const liveLatency = document.getElementById('live-latency');
+    const liveQps = document.getElementById('live-qps');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+    const requestCounter = document.getElementById('request-counter');
+    
+    if (!runBtn || runBtn.dataset.bound === 'true') return;
+    runBtn.dataset.bound = 'true';
+
+    let count = 0;
+
+    function appendToTerminal(html: string) {
+      if (!terminal) return;
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      terminal.appendChild(div);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    clearBtn?.addEventListener('click', () => {
+      if (!terminal) return;
+      terminal.innerHTML = `
+        <div class="text-[#777871]">
+          # Consola limpia. Listo para nuevas consultas de prueba al motor HNSW.
+        </div>
+        <div class="flex items-center gap-2 text-[#dc4252]">
+          <span>jrc@backend:~$</span>
+          <span class="animate-pulse inline-block w-2 h-4 bg-[#dc4252]"></span>
+        </div>
+      `;
+    });
+
+    runBtn.addEventListener('click', async () => {
+      if (!btnText || !btnIcon) return;
+      
+      runBtn.setAttribute('disabled', 'true');
+      runBtn.classList.add('opacity-80', 'cursor-not-allowed');
+      btnText.textContent = "Ejecutando consulta HNSW...";
+      btnIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`;
+
+      const cursors = terminal?.querySelectorAll('.animate-pulse.bg-\\[\\#dc4252\\], .animate-pulse.bg-cyan-400');
+      cursors?.forEach(c => c.remove());
+
+      appendToTerminal(`
+        <div class="flex items-center gap-2 text-[#dc4252] pt-2">
+          <span>jrc@backend:~$</span>
+          <span class="text-[#e3bd5f]">curl -X GET /api/benchmark</span>
+        </div>
+        <div class="text-[#b7b7b0] pl-4 py-1">
+          <span class="text-[#dc4252]">ℹ</span> Solicitando métricas del índice vectorial HNSW/BKD...
+        </div>
+      `);
+
+      try {
+        const startTime = performance.now();
+        const res = await fetch('/api/benchmark');
+        const data = await res.json();
+        const endTime = performance.now();
+        
+        count++;
+        if (requestCounter) requestCounter.textContent = `Consultas realizadas: ${count}`;
+        
+        const actualClientLatency = Math.round((endTime - startTime) * 10) / 10;
+        
+        if (liveLatency) liveLatency.textContent = `${data.metrics?.executionLatencyMs || actualClientLatency} ms`;
+        if (liveQps) liveQps.textContent = `${data.metrics?.queriesPerSecond || 4850} ops/s`;
+
+        const formattedJson = JSON.stringify(data, null, 2)
+          .replace(/(".*?")/g, '<span class="text-[#e3bd5f]">$1</span>')
+          .replace(/(\b\d+(\.\d+)?\b)/g, '<span class="text-[#dc4252]">$1</span>')
+          .replace(/(true|false)/g, '<span class="text-[#b7b7b0]">$1</span>');
+
+        appendToTerminal(`
+          <div class="pl-4 border-l-2 border-[#bc2b3c]/60 py-2 my-2 bg-[#111113]/80 rounded-r-xl font-code text-xs">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-[rgba(255,255,255,0.08)] text-[#b7b7b0]">
+              <span>HTTP/1.1 200 OK (${actualClientLatency}ms RTT)</span>
+              <span class="text-[#e3bd5f] font-bold">✔ RECALL: ${data.metrics?.hnswRecallAccuracy}</span>
+            </div>
+            <pre class="overflow-x-auto text-[#f3f3ef]">${formattedJson}</pre>
+          </div>
+          <div class="text-[#e3bd5f] pl-4 py-1 flex items-center gap-2">
+            <span>✔</span>
+            <span>Resultado: Motor HNSW/BKD operando a <b class="text-white">${data.metrics?.queriesPerSecond || 4850} QPS</b> y almacenamiento de <b class="text-[#dc4252]">${data.metrics?.bkdBinarySizeKB || 132.81} KB</b>.</span>
+          </div>
+          <div class="flex items-center gap-2 text-[#dc4252] pt-2">
+            <span>jrc@backend:~$</span>
+            <span class="animate-pulse inline-block w-2 h-4 bg-[#dc4252]"></span>
+          </div>
+        `);
+      } catch (err) {
+        appendToTerminal(`
+          <div class="text-rose-400 pl-4 py-2 border-l-2 border-rose-500 bg-rose-500/10 rounded-r-lg">
+            ✖ Error al conectar con /api/benchmark. Asegúrate de que el servidor esté activo.
+          </div>
+          <div class="flex items-center gap-2 text-[#dc4252] pt-2">
+            <span>jrc@backend:~$</span>
+            <span class="animate-pulse inline-block w-2 h-4 bg-[#dc4252]"></span>
+          </div>
+        `);
+      } finally {
+        runBtn.removeAttribute('disabled');
+        runBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+        btnText.textContent = "Ejecutar Benchmark HNSW/BKD";
+        btnIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>`;
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBackendDemo);
+  } else {
+    initBackendDemo();
+  }
+</script>
