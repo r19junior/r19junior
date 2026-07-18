@@ -308,224 +308,56 @@ export const EXPERIENCE: ExperienceItem[] = [
 ];
 
 // ==========================================
-// PROYECTOS DESTACADOS REALES
+// PROYECTOS DESTACADOS (ACTUALMENTE LISTO PARA AGREGAR PROYECTOS)
 // ==========================================
-export const PROJECTS: Project[] = [
+/*
+  PLANTILLA DE EJEMPLO PARA AGREGAR UN PROYECTO:
+  Descomenta o copia el siguiente bloque dentro del arreglo PROJECTS cuando tengas un proyecto listo:
+
   {
-    title: "ChromaDB HNSW + Micro KD-Tree + BKD",
-    subtitle: "HNSW + micro kd-tree + almacenamiento BKD en disco",
-    slug: "chromadb-hnsw-bkd",
-    category: "Algoritmos · Bases de datos vectoriales · C++",
-    description:
-      "Modificación experimental del núcleo de ChromaDB 0.6.3 que reemplaza el índice en memoria por una arquitectura híbrida HNSW + micro kd-tree con persistencia binaria BKD en disco.",
-    problem:
-      "El índice original HNSW consume excesiva memoria RAM al escalar y carece de persistencia binaria optimizada.",
-    solution:
-      "Modificación del core en C++ con motor binario BKD de 132.81 KB para 2,000 vectores y servidor de benchmarks.",
-    responsibility:
-      "Diseño e implementación del almacenamiento binario BKD en C++, pruebas de rendimiento e interfaz comparativa.",
-    result:
-      "Búsqueda 5x más rápida (0.0046 s vs 0.0009 s) y persistencia en disco real sin desborde de memoria.",
-    status: "completado",
+    title: "Mi Proyecto de Ejemplo en C++",
+    subtitle: "Algoritmo de optimización o sistema web",
+    slug: "mi-proyecto-ejemplo",
+    category: "Algoritmos · C++ · Backend",
+    description: "Breve descripción general del proyecto o sistema desarrollado en 1 línea.",
+    problem: "El problema técnico específico y concreto que resuelve tu proyecto.",
+    solution: "La solución arquitectónica o algorítmica implementada.",
+    responsibility: "Tu rol o las partes exactas del código que diseñaste y programaste.",
+    result: "El resultado medible o impacto final logrado.",
+    status: "completado", // "completado" | "en-progreso" | "planificado"
     featured: true,
-    image: undefined,
-    repository: undefined,
-    demo: "#backend-demo",
-    technologies: [
-      "C++",
-      "Python",
-      "ChromaDB 0.6.3",
-      "HNSW",
-      "kd-tree",
-      "BKD",
-      "Almacenamiento binario",
-      "Git",
-    ],
+    repository: "https://github.com/r19junior/mi-repositorio",
+    demo: "https://mi-demo-enlace.com",
+    technologies: ["C++", "Python", "TypeScript", "Astro"],
     metrics: [
-      { label: "Vectores Indexados", value: "2,000 (Dim: 16)", detail: "Base vectorial" },
-      { label: "Inserción Modificada", value: "0.613640 s", detail: "vs 0.400693 s original" },
-      { label: "Búsqueda Promedio", value: "0.004622 s", detail: "vs 0.000909 s original" },
-      { label: "Almacenamiento BKD", value: "136,000 bytes", detail: "132.81 KB en 2,000 bloques" },
-    ],
-  },
-  {
-    title: "Benchmark Web de ChromaDB",
-    subtitle: "Consola de prueba comparativa vectorial",
-    slug: "chromadb-benchmark-studio",
-    category: "Herramientas · Visualización · Testing",
-    description:
-      "Interfaz web local para configurar, ejecutar y comparar latencias vectoriales en tiempo real bajo distintos hiperparámetros.",
-    problem:
-      "Necesidad de inspeccionar visualmente y medir el throughput de búsqueda y consumo de recursos bajo hiperparámetros variables.",
-    solution:
-      "Panel de observabilidad en JavaScript y Python que ejecuta suites automatizadas y registra métricas comparativas.",
-    responsibility:
-      "Diseño y programación de la consola web interactiva en JS/Python y conexión con el motor de pruebas.",
-    result:
-      "Visualización inmediata de curvas de latencia y throughput para comparar el motor original vs modificado.",
-    status: "completado",
-    featured: false,
-    technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Python",
-      "ChromaDB",
-      "C++",
-    ],
-  },
-  {
-    title: "Ludo multijugador con Phoenix y OTP",
-    subtitle: "Arquitectura concurrente y sistemas distribuidos",
-    slug: "ludo-phoenix-otp",
-    category: "Backend · Concurrencia · Sistemas distribuidos",
-    description:
-      "Juego multijugador en Elixir y Phoenix que gestiona concurrencia y estado de salas mediante árboles de supervisión OTP.",
-    problem:
-      "Gestión concurrente del estado de múltiples partidas simultáneas en tiempo real sin bloqueos globales ni condiciones de carrera.",
-    solution:
-      "Arquitectura con DynamicSupervisor para salas, Registry para ruteo por código y Phoenix PubSub sobre WebSockets.",
-    responsibility:
-      "Diseño de procesos GenServer y supervisión OTP en Elixir para la lógica de partidas y eventos WebSocket.",
-    result:
-      "Aislamiento total de fallos por sala y comunicación instantánea de turnos sin cuellos de botella en el servidor.",
-    status: "completado",
-    featured: false,
-    technologies: [
-      "Elixir",
-      "Phoenix",
-      "OTP",
-      "GenServer",
-      "DynamicSupervisor",
-      "Registry",
-      "PubSub",
-      "WebSockets",
-    ],
-  },
-  {
-    title: "Smart Arequipa — Simulación de tráfico urbano",
-    subtitle: "Modelado computacional e inspección vial",
-    slug: "smart-arequipa-simulacion",
-    category: "Simulación · Física · Modelado computacional",
-    description:
-      "Simulador de flujo vehicular urbano basado en el modelo Nagel-Schreckenberg con variables de velocidad, reacción y pendiente.",
-    problem:
-      "Modelado de atascos viales considerando reacciones físicas impredecibles, frenado aleatorio y cuellos de botella urbanos.",
-    solution:
-      "Autómatas celulares unidimensionales en Python parametrizados con leyes físicas de aceleración y fricción.",
-    responsibility:
-      "Desarrollo del motor de transición NaSch en Python y calibración matemática de variables físicas viales.",
-    result:
-      "Simulación gráfica que cuantifica la formación de embotellamientos y evalúa flujos continuos en redes viales.",
-    status: "completado",
-    featured: false,
-    technologies: [
-      "Python",
-      "Simulación",
-      "Modelo NaSch",
-      "Física Computacional",
-      "Autómatas Celulares",
-    ],
-  },
-  {
-    title: "Simulador de precios y viabilidad en Excel VBA",
-    subtitle: "Automatización empresarial y herramientas financieras",
-    slug: "simulador-precios-vba",
-    category: "Automatización · Educación · VBA",
-    description:
-      "Herramienta de viabilidad financiera con catálogo visual e interfaz de usuario construida mediante UserForms en Excel VBA.",
-    problem:
-      "Cálculo lento y propenso a errores manuales de márgenes comerciales, costos unitarios y punto de equilibrio por producto.",
-    solution:
-      "Automatización con macros VBA y formularios modulares UserForms con validación de datos financieros en tiempo real.",
-    responsibility:
-      "Programación de las interfaces UserForms en VBA, diseño de la lógica contable y automatización de tablas.",
-    result:
-      "Cálculo automatizado e instantáneo del margen de rentabilidad y viabilidad de productos de forma visual y accesible.",
-    status: "completado",
-    featured: false,
-    technologies: [
-      "Microsoft Excel",
-      "VBA",
-      "UserForms",
-      "Automatización",
-    ],
-  },
-];
+      { label: "Métrica 1", value: "10x más rápido", detail: "Comparativa vs base" },
+      { label: "Métrica 2", value: "2,000 ítems", detail: "Capacidad procesada" }
+    ]
+  }
+*/
+export const PROJECTS: Project[] = [];
 
 // ==========================================
-// LABORATORIO Y PRÓXIMOS PROYECTOS (PROPUESTAS)
+// LABORATORIO Y PRÓXIMOS PROYECTOS (PROPUESTAS / INVESTIGACIÓN)
 // ==========================================
-export const FUTURE_PROJECTS: Project[] = [
+/*
+  PLANTILLA DE EJEMPLO PARA AGREGAR UNA PROPUESTA O IDEA:
+  Copia y pega bloques dentro de FUTURE_PROJECTS para tus ideas o investigaciones:
+
   {
-    title: "Asistente académico RAG para materiales universitarios",
-    slug: "asistente-academico-rag",
-    category: "Propuesta · RAG & Embeddings",
-    description:
-      "Sistema de recuperación aumentada que permitiría consultar libros, diapositivas, apuntes y documentos académicos utilizando embeddings, búsqueda vectorial y respuestas con referencias al material original.",
-    status: "concepto",
+    title: "Sistema Académico Inteligente",
+    slug: "sistema-academico-inteligente",
+    category: "Propuesta · Backend & AI",
+    description: "Idea de sistema o línea de investigación propuesta para la universidad.",
+    status: "concepto", // "concepto" | "investigacion" | "planificado" | "completado"
     featured: false,
-    technologies: [
-      "Python",
-      "FastAPI",
-      "ChromaDB",
-      "Embeddings",
-      "RAG",
-      "Astro",
-      "TypeScript",
-    ],
-  },
-  {
-    title: "Plataforma de gestión para la Copa San Pablo",
-    slug: "copa-san-pablo-plataforma",
-    category: "Propuesta · Gestión Estudiantil",
-    description:
-      "Aplicación para organizar estudiantes, equipos, categorías, disciplinas, fechas, resultados y comunicaciones relacionadas con la Copa San Pablo.",
-    status: "planificado",
-    featured: false,
-    technologies: [
-      "Astro / Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "API backend",
-      "Autenticación",
-    ],
-  },
-  {
-    title: "UCSP Computing Connect",
-    slug: "ucsp-computing-connect",
-    category: "Propuesta · Comunidad Estudiantil",
-    description:
-      "Plataforma independiente orientada a conectar estudiantes de diferentes semestres, compartir oportunidades, mostrar proyectos, formar equipos y difundir actividades académicas.",
-    status: "investigacion",
-    featured: false,
-    technologies: [
-      "Astro",
-      "TypeScript",
-      "Tailwind CSS",
-      "Base de Datos Relacional",
-    ],
-  },
-  {
-    title: "Vector Search Benchmark Lab",
-    slug: "vector-search-benchmark-lab",
-    category: "Propuesta · Laboratorio Algorítmico",
-    description:
-      "Laboratorio web para comparar algoritmos y motores de búsqueda vectorial (HNSW, kd-tree, búsqueda exhaustiva, ChromaDB, pgvector) bajo diferentes escalas de datos y dimensiones.",
-    status: "concepto",
-    featured: false,
-    technologies: [
-      "C++",
-      "Python",
-      "ChromaDB",
-      "pgvector",
-      "Visualización de Datos",
-    ],
-  },
-];
+    technologies: ["Python", "TypeScript", "Base de Datos", "Astro"]
+  }
+*/
+export const FUTURE_PROJECTS: Project[] = [];
 
 // ==========================================
-// HABILIDADES Y COMPETENCIAS
+// HABILIDADES Y COMPETENCIAS (SET BÁSICO PARA ESCALAR)
 // ==========================================
 export const SKILL_GROUPS: SkillGroup[] = [
   {
@@ -533,57 +365,32 @@ export const SKILL_GROUPS: SkillGroup[] = [
     icon: "code",
     description: "Base sintáctica, lógica algorítmica y programación multiparadigma.",
     skills: [
-      { name: "C++", level: "utilizado", context: "Estructuras de datos, HNSW y algoritmos de búsqueda." },
-      { name: "Python", level: "utilizado", context: "Backend, automatización, simulación e IA." },
-      { name: "TypeScript / JS", level: "utilizado", context: "Desarrollo web moderno y lógica asíncrona." },
-      { name: "Elixir", level: "aprendiendo", context: "Concurrencia, procesos OTP y sistemas distribuidos." },
-      { name: "Haskell", level: "aprendiendo", context: "Programación funcional pura y evaluación perezosa." },
-      { name: "Prolog", level: "interes", context: "Programación lógica e inferencia algorítmica." },
-      { name: "VBA", level: "utilizado", context: "Automatización de hojas de cálculo y UserForms." },
+      { name: "C++", level: "utilizado", context: "Estructuras de datos, lógica algorítmica y optimización." },
+      { name: "Python", level: "utilizado", context: "Desarrollo backend, análisis, automatización y scripting." },
+      { name: "TypeScript / JS", level: "utilizado", context: "Desarrollo web moderno, tipado estático y asincronía." },
+      // Agrega más lenguajes aquí (ej. Java, Rust, Go, SQL, C#)...
     ],
   },
   {
-    title: "Backend y Sistemas",
+    title: "Desarrollo Web & Backend",
     icon: "server",
-    description: "Concurrencia, arquitectura de servidor y almacenamiento de alto rendimiento.",
+    description: "Construcción de interfaces limpias, APIs y arquitectura web.",
     skills: [
-      { name: "Phoenix / OTP", level: "aprendiendo", context: "GenServer, DynamicSupervisor, Registry & WebSockets." },
-      { name: "APIs REST", level: "utilizado", context: "Diseño e implementación modular con FastAPI y Node." },
-      { name: "Programación Concurrente", level: "aprendiendo", context: "Manejo de estado distribuido e hilos." },
-      { name: "Almacenamiento Binario", level: "utilizado", context: "Persistencia vectorial en disco (BKD / custom binary)." },
+      { name: "HTML & CSS / Tailwind", level: "utilizado", context: "Maquetación moderna, diseño adaptable y estándares web." },
+      { name: "Astro / Frameworks Web", level: "utilizado", context: "Arquitectura web moderna, SSG y rendimiento optimizado." },
+      { name: "APIs REST", level: "utilizado", context: "Diseño e implementación de servicios web y consumo de datos." },
+      // Agrega más tecnologías backend o web aquí (ej. Node.js, Next.js, Express)...
     ],
   },
   {
-    title: "Algoritmos y Datos",
-    icon: "cpu",
-    description: "Indexación vectorial, simulación matemática y análisis computacional.",
-    skills: [
-      { name: "HNSW", level: "utilizado", context: "Hierarchical Navigable Small World graphs para búsqueda vectorial." },
-      { name: "kd-tree & micro kd-tree", level: "utilizado", context: "Partición espacial para recuperación aproximada." },
-      { name: "ChromaDB", level: "utilizado", context: "Modificación de core engine e integración vectorial." },
-      { name: "Simulación & NaSch", level: "utilizado", context: "Modelado físico y autómatas celulares de tráfico." },
-    ],
-  },
-  {
-    title: "Frontend y Web",
-    icon: "globe",
-    description: "Construcción de interfaces claras, ligeras y accesibles.",
-    skills: [
-      { name: "Astro 5", level: "utilizado", context: "Arquitectura Islands, SSG y alto rendimiento web." },
-      { name: "Tailwind CSS v4", level: "utilizado", context: "Maquetación moderna, diseño adaptable y tokens limpios." },
-      { name: "HTML Semántico & CSS", level: "utilizado", context: "Accesibilidad universal y estándares web." },
-      { name: "UI/UX Técnico", level: "utilizado", context: "Presentación clara de datos y consolas interactivas." },
-    ],
-  },
-  {
-    title: "Herramientas y Entornos",
+    title: "Herramientas & Entornos",
     icon: "tool",
-    description: "Flujos de desarrollo, control de versiones y compilación.",
+    description: "Flujos de trabajo, control de versiones y entornos de desarrollo.",
     skills: [
-      { name: "Git & GitHub", level: "utilizado", context: "Control de versiones, ramas y documentación técnica." },
-      { name: "VS Code & MSYS2", level: "utilizado", context: "Entornos de compilación C++ en Windows/Linux." },
-      { name: "LaTeX & Overleaf", level: "utilizado", context: "Redacción formal de informes académicos y papers." },
-      { name: "Postman", level: "utilizado", context: "Pruebas y verificación de endpoints HTTP." },
+      { name: "Git & GitHub", level: "utilizado", context: "Control de versiones, gestión de repositorios y colaboración." },
+      { name: "VS Code & Terminal", level: "utilizado", context: "Configuración de entorno, comandos en consola y depuración." },
+      { name: "Bases de Datos (SQL)", level: "utilizado", context: "Diseño de esquemas y consultas relacionales." },
+      // Agrega más herramientas aquí (ej. Linux, Docker, Postman)...
     ],
   },
 ];
